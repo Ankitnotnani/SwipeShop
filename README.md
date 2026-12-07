@@ -1,43 +1,75 @@
-# SwipeShop 🛍️
+<div align="center">
 
-> A Tinder-style swipe-based e-commerce app — swipe right to wishlist, swipe up to cart, swipe left to skip.
+<img src="https://capsule-render.vercel.app/api?type=waving&color=gradient&customColorList=6,11,20&height=180&section=header&text=SwipeShop&fontSize=42&fontColor=fff&animation=twinkling&fontAlignY=32&desc=Tinder-style%20swipe%20shopping%20%7C%20React%20%2B%20TypeScript%20%2B%20Vite&descAlignY=55&descSize=16"/>
 
-Built with React + TypeScript + Vite, with Capacitor support for iOS mobile deployment.
+<img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=600&size=20&pause=1200&color=58A6FF&center=true&vCenter=true&width=800&lines=SwipeShop;Swipe%2Bright%2Bto%2Bwishlist;Swipe%2Bup%2Bto%2Badd%2Bto%2Bcart;React%2B%252B%2BTypeScript%2B%252B%2BCapacitor" alt="Typing SVG" />
+
+<br/>
+
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white)](https://linkedin.com/in/ankit-notnani-24b11823a)
+[![Gmail](https://img.shields.io/badge/Gmail-EA4335?style=for-the-badge&logo=gmail&logoColor=white)](mailto:ankitnotnani6497@gmail.com)
+[![GitHub](https://img.shields.io/badge/GitHub-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/Ankitnotnani/SwipeShop)
+
+</div>
 
 ---
 
-## What Makes It Different
+## 1. Live URLs
 
-Most e-commerce apps overwhelm users with grids of products and cluttered filters. SwipeShop flips the experience — one product at a time, gesture-driven decisions. Swipe right to save, swipe up to buy, swipe left to skip. It's faster, more engaging, and built mobile-first. Think Tinder, but for shopping.
+| What | URL | Notes |
+|---|---|---|
+| Source code | https://github.com/Ankitnotnani/SwipeShop | This repo |
+
+There is no hosted deployment right now. Run it locally with `npm run dev` (steps below).
+
+---
+
+## About the Project
+
+A Tinder-style shopping app. One product at a time: swipe right to wishlist, swipe up to add to cart, swipe left to skip. Built mobile-first with React, TypeScript and Vite, with a Capacitor config for iOS.
+
+It is a front-end project with a small built-in product catalog. There is no backend and no real payment.
 
 ---
 
 ## Features
 
-- **Swipe Gestures** — swipe right to wishlist, swipe up to add to cart, swipe left to skip
-- **Double Tap** — quick-add to wishlist without swiping
-- **Category Tabs** — filter by Electronics, Clothing, Beauty, Sports, Home, Accessories, and more
-- **Real-time Search** — instant product filtering as you type
-- **Cart & Wishlist** — full state management with add, remove, and clear actions
-- **Toast Notifications** — instant feedback on every swipe and action
-- **Checkout Flow** — order summary with subtotal, shipping, and order placement
-- **Responsive Design** — mobile-first, works across all screen sizes
-- **iOS Support** — Capacitor integration for native iOS deployment
+| Gesture | Action |
+|---|---|
+| Swipe right | Add to wishlist |
+| Swipe up | Add to cart |
+| Swipe left | Skip product |
+| Double tap | Add to wishlist |
+
+Works with touch on mobile and mouse drag on desktop.
+
+- Category tabs to filter products (Electronics, Clothing, Beauty, Sports, Home, Accessories and more)
+- Real-time search as you type
+- Cart and wishlist with add, remove and clear actions, kept in app state (React Context + useReducer)
+- Toast feedback on swipes and actions
+- Cart page with total price and a demo checkout that shows an "order placed" message and clears the cart
+- Capacitor configuration for iOS (`capacitor.config.ts`)
 
 ---
 
 ## Tech Stack
 
+![React](https://img.shields.io/badge/React-61DAFB?style=for-the-badge&logo=react&logoColor=black)
+![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=for-the-badge&logo=typescript&logoColor=white)
+![Vite](https://img.shields.io/badge/Vite-646CFF?style=for-the-badge&logo=vite&logoColor=white)
+![Tailwind CSS](https://img.shields.io/badge/Tailwind%20CSS-06B6D4?style=for-the-badge&logo=tailwindcss&logoColor=white)
+![shadcn/ui](https://img.shields.io/badge/shadcn%2Fui-000000?style=for-the-badge&logo=shadcnui&logoColor=white)
+![React Router](https://img.shields.io/badge/React%20Router-CA4245?style=for-the-badge&logo=reactrouter&logoColor=white)
+![Capacitor](https://img.shields.io/badge/Capacitor-119EFF?style=for-the-badge&logo=capacitor&logoColor=white)
+
 | Layer | Tech |
 |---|---|
-| Frontend | React 18 · TypeScript · Vite |
-| UI Components | shadcn/ui · Radix UI |
-| Styling | Tailwind CSS · tailwindcss-animate |
-| State Management | React Context API · useReducer |
+| Frontend | React 18, TypeScript, Vite |
+| UI | shadcn/ui, Radix UI |
+| Styling | Tailwind CSS |
+| State | React Context API with useReducer |
 | Routing | React Router v6 |
-| Data Fetching | TanStack React Query |
-| Forms | React Hook Form · Zod |
-| Mobile | Capacitor (iOS) |
+| Mobile | Capacitor (iOS config) |
 
 ---
 
@@ -47,100 +79,52 @@ Most e-commerce apps overwhelm users with grids of products and cluttered filter
 SwipeShop/
 ├── src/
 │   ├── components/
-│   │   ├── ProductCard.tsx      # Swipe card with gesture engine
-│   │   ├── CategoryTabs.tsx     # Category filter tabs
-│   │   ├── SearchBar.tsx        # Real-time search bar
-│   │   └── Navigation.tsx       # Bottom navigation bar
-│   ├── pages/
-│   │   ├── Home.tsx             # Main swipe feed + filtering logic
-│   │   ├── Wishlist.tsx         # Saved products view
-│   │   ├── Cart.tsx             # Cart with checkout flow
-│   │   └── NotFound.tsx         # 404 page
-│   ├── context/
-│   │   └── ShopContext.tsx      # Global state with useReducer
-│   ├── data/
-│   │   └── products.ts          # Product catalog + category definitions
-│   └── hooks/
-│       ├── use-mobile.tsx       # Mobile detection hook
-│       └── use-toast.ts         # Toast notification hook
-├── capacitor.config.ts          # iOS mobile config
-├── tailwind.config.js
+│   │   ├── ProductCard.tsx      Swipe card with gesture handling
+│   │   ├── CategoryTabs.tsx     Category filter tabs
+│   │   ├── SearchBar.tsx        Search bar
+│   │   └── Navigation.tsx       Bottom navigation
+│   ├── pages/                   Home, Wishlist, Cart, NotFound
+│   ├── context/ShopContext.tsx  Global state (useReducer)
+│   ├── data/products.ts         Product catalog and categories
+│   └── hooks/                   use-mobile, use-toast
+├── capacitor.config.ts
 └── vite.config.ts
 ```
 
 ---
 
-## Team & Contributions
-
-### Ankit Notnani
-- Built the **ProductCard swipe engine** — touch and mouse gesture detection, directional swipe logic (left/right/up), overlay animations, and double-tap support
-- Developed **CategoryTabs** component and category filtering logic on the Home page
-- Built the **SearchBar** component with real-time product filtering
-- Assembled the **product catalog** (`products.ts`) — product data, categories, and image mapping
-- Handled **UI polish** — swipe overlays, animations, responsive layout, and Tailwind styling across components
-
-### Kushagra Agarwal
-- Architected the **global state management** using React Context API and useReducer — cart, wishlist, and viewed products state
-- Built the **Cart page** — item listing, price calculation, remove functionality, and checkout flow
-- Built the **Wishlist page** — saved products view, move-to-cart action, and empty state handling
-- Set up **App routing** using React Router v6 and composed the top-level provider structure
-- Configured **Capacitor** for iOS mobile deployment and managed the build pipeline
-
----
-
 ## Getting Started
 
-### Prerequisites
-
-- Node.js v18+
-- npm or bun
-
-### 1. Clone the repo
+Needs Node.js 18+.
 
 ```bash
 git clone https://github.com/Ankitnotnani/SwipeShop.git
 cd SwipeShop
-```
-
-### 2. Install dependencies
-
-```bash
 npm install
-```
-
-### 3. Run the app
-
-```bash
 npm run dev
 ```
 
-Open [http://localhost:5173](http://localhost:5173) in your browser.
+Open http://localhost:5173. Build with `npm run build` (output in `dist/`).
 
 ---
 
-## How Swiping Works
+## Team and Contributions
 
-| Gesture | Action |
-|---|---|
-| Swipe Right → | Add to Wishlist |
-| Swipe Up ↑ | Add to Cart |
-| Swipe Left ← | Skip product |
-| Double Tap | Add to Wishlist |
+**Ankit Notnani**
+- ProductCard swipe engine: touch and mouse gestures, left/right/up detection, overlays, double tap
+- CategoryTabs and category filtering on the Home page
+- SearchBar with real-time filtering
+- Product catalog (`products.ts`)
+- UI polish: overlays, animations, responsive layout, Tailwind styling
 
-Works with both touch (mobile) and mouse drag (desktop).
+**Kushagra Agarwal**
+- Global state with Context API and useReducer
+- Cart and Wishlist pages
+- Routing with React Router v6
+- Capacitor setup for iOS
 
----
+<div align="center">
 
-## Build for Production
+<img src="https://capsule-render.vercel.app/api?type=waving&color=gradient&customColorList=6,11,20&height=100&section=footer"/>
 
-```bash
-npm run build
-```
-
-Output goes to `dist/`. Deploy to Vercel, Netlify, or any static host.
-
----
-
-## License
-
-MIT License
+</div>
